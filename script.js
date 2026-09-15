@@ -61,7 +61,7 @@ function initMenu() {
 
 function loadGame(level) {
   if (level > unlockedLevel) {
-    alert("🔒 Level Locked (30 points to unlock)");
+    alert("🔒 Level Locked (20 points to unlock)");
     return;
   }
 
@@ -90,7 +90,7 @@ window.addEventListener("message", (event) => {
     let best = scores[currentLevel - 1];
 
     // débloquer le niveau suivant si le best atteint 30
-    if (best >= 30 && currentLevel === unlockedLevel) {
+    if (best >= 20 && currentLevel === unlockedLevel) {
       unlockedLevel++;
       alert("New level is unlocked !");
     }
@@ -110,7 +110,7 @@ function updateProgress() {
   let txt = `Unlocked : ${unlockedLevel}/7`;
 
   if (best > 0) {
-    txt += ` | Best : ${best}/30`;
+    txt += ` | Best : ${best}/20`;
   }
 
   document.getElementById("progress").innerText = txt;
