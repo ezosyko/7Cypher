@@ -7,6 +7,12 @@ function initJeu() {
   const canvas = document.getElementById("game");
   const ctx = canvas.getContext("2d");
 
+  let flip = false; // [MODIF] état du miroir
+  let flipTimer = 0; // [MODIF] temps écoulé depuis le dernier flip
+
+  // [MODIF] premier flip aléatoire entre 3 et 8 secondes
+  let flipInterval = 3000 + Math.random() * 5000;
+
   // [MODIF] resizeCanvas() appelée immédiatement + sur resize fenêtre
   function resizeCanvas() {
     const rect = canvas.getBoundingClientRect();
@@ -82,6 +88,19 @@ function initJeu() {
     ctx.fillStyle = "#65737e";
     ctx.fillRect(0, 0, W, H);
 
+    flipTimer += 16; // ~1 frame à 60fps
+  if (flipTimer >= flipInterval) {
+    flip = !flip;
+    flipTimer = 0;
+    flipInterval = 3000 + Math.random() * 5000; // 3 à 8 s
+  }
+
+if (flip) {
+  ctx.save();
+  ctx.translate(W, 0);
+  ctx.scale(-1, 1);
+}
+
     if (running) {
       vy += 0.35; y += vy;
       x += vx;
@@ -92,6 +111,8 @@ function initJeu() {
       if (pipes.length === 0 || pipes[pipes.length - 1].x < W - W * 0.22) spawnPipe();
       pipes.forEach(p => p.x -= 2.2);
     }
+
+    if (flip) ctx.restore();
 
     pipes.forEach(p => {
       drawPipe(p.x, 0, PIPE_WIDTH, p.gapY);
